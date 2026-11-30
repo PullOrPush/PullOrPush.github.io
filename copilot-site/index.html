@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PullOrPush 的个人主页，收录具身智能、机器人学习与数字人交互研究资料。">
+<title>PullOrPush · 研究手记</title>
+<style>
+:root{--ink:#172b28;--paper:#f6f5ee;--teal:#005d53;--rule:#bac5b9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,"Microsoft YaHei",sans-serif}
+main,header,footer{width:min(1160px,90%);margin:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #be6200;outline-offset:5px}
+header,footer,.links,.section-head{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{padding:22px 0;border-bottom:1px solid var(--ink)}
+.brand{font-weight:750;letter-spacing:-.04em}.mark{display:inline-grid;place-items:center;background:var(--teal);color:white;width:32px;height:32px;border-radius:50%;margin-right:9px}
+.links{font-size:14px}.links a:hover,footer a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:5%;padding:54px 0}
+.handle,small,figcaption{font:13px/1.5 "IBM Plex Mono",Consolas,monospace}
+.handle{color:var(--teal)}h1,h2,h3,p,figure{margin:0}
+h1{font:500 clamp(52px,7.8vw,106px)/1.12 Georgia,serif;letter-spacing:-.075em;margin:12px 0 20px}
+.intro{font-size:19px;line-height:1.85;max-width:27em}.button{display:inline-block;background:var(--teal);color:white;padding:10px 19px;margin-top:26px;border-radius:5px}.button:hover{background:#003f37}
+figure{background:#003d38;color:#d0f2d4;border-radius:6px;overflow:hidden;position:relative}
+canvas{display:block;width:100%;height:auto;background-color:#063f3b;background-image:radial-gradient(#36716b 1px,transparent 1px);background-size:18px 18px}
+figcaption{position:absolute;bottom:14px;left:18px;letter-spacing:.06em}
+.section-head{border-top:1px solid var(--ink);padding:22px 0 16px}.section-head small{color:var(--teal)}
+h2{font-size:26px}.projects{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.project{padding:24px;border:1px solid var(--rule);border-radius:5px;display:block;background:#fffef8}.project:hover{border-color:var(--teal);background:#edf4e9}
+.project small{color:var(--teal)}h3{font:500 clamp(24px,3vw,38px)/1.35 Georgia,"Microsoft YaHei",serif;margin:8px 0}
+.project p{color:#495d55;max-width:34em}.arrow{float:right;font-size:22px}
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:18px 0 25px;font-size:13px}
+@media(max-width:720px){.hero,.projects{grid-template-columns:1fr}.hero{padding:34px 0;gap:26px}.intro{font-size:17px}canvas{max-height:280px;object-fit:contain}.links{gap:12px}.project{padding:19px}}
+</style>
+<header><a class="brand" href="#top"><span class="mark" aria-hidden="true">↗</span>PullOrPush</a><nav class="links" aria-label="主导航"><a href="#projects">项目</a><a href="https://github.com/PullOrPush">GitHub ↗</a></nav></header>
+<main id="top">
+<section class="hero"><div><span class="handle">@PullOrPush / pop</span><h1>PullOrPush</h1><p class="intro">我关注机器人如何理解指令并行动，也关注数字人如何开口交谈。这里收录了我在这两个方向整理的论文、工具和演示。</p><a class="button" href="#projects">浏览研究项目 ↓</a></div>
+<figure><canvas id="motion" width="680" height="440" aria-label="用点阵绘成的三维环形轨迹"></canvas><figcaption>空间轨迹 / Motion study</figcaption></figure></section>
+<section id="projects"><div class="section-head"><h2>研究项目</h2><small>Selected work</small></div><div class="projects">
+<a class="project" href="https://github.com/PullOrPush/awesome-vla-wam"><small>机器人学习</small><span class="arrow" aria-hidden="true">↗</span><h3>Awesome VLA &amp; WAM</h3><p>从视觉、语言与动作模型到世界动作模型，按研究问题查找论文、机器人数据集和相关资源。</p></a>
+<a class="project" href="https://github.com/PullOrPush/metahuman_overview"><small>数字人交互</small><span class="arrow" aria-hidden="true">↗</span><h3>数字人技术概览</h3><p>沿着形象、声音和对话三条线了解数字人的技术组成，并通过学术汇报演示查看完整流程。</p></a></div></section>
+<section id="ask" aria-labelledby="ask-title">
+<div class="section-head"><h2 id="ask-title">问问我的仓库</h2><small>GitHub Copilot</small></div>
+<p>聊聊机器人学习和数字人交互。回答使用你自己的 Copilot 额度，并附上参考原文。</p>
+<button id="login" class="button">使用我的 GitHub Copilot</button>
+<button id="logout" hidden>退出问答</button>
+<div id="thread" aria-live="polite"></div>
+<form id="question-form" hidden><label for="question">你的问题</label>
+<textarea id="question" required maxlength="1200" rows="3" placeholder="数字人学术汇报需要准备哪些素材？"></textarea>
+<button id="send" class="button">提问</button></form>
+<p id="status" role="status"></p></section>
+</main><footer><span>PullOrPush · 研究手记</span><a href="https://github.com/PullOrPush?tab=repositories">全部公开仓库 ↗</a></footer>
+<style>
+#ask{margin-top:38px}button{font:inherit;cursor:pointer}button.button{border:0;margin:12px 0}
+#ask textarea{display:block;width:100%;padding:12px;border:1px solid var(--rule);background:#fffef8;font:inherit;color:inherit}
+#thread article{white-space:pre-wrap;border-left:3px solid var(--teal);margin:16px 0;padding:8px 16px;background:#fffef8;overflow-wrap:anywhere}
+#thread a{text-decoration:underline}#status{color:var(--teal)}button:disabled{opacity:.55}
+</style>
+<script src="./chat.js" defer></script>
+<script>
+// Project a torus knot and its cross sections into a static point cloud.
+const context = document.querySelector('#motion').getContext('2d');
+const points = [];
+const tau = 2 * Math.PI;
+function center(t) {
+  const radius = 103 + 44 * Math.cos(3*t);
+  return [radius*Math.cos(2*t), radius*Math.sin(2*t), 52*Math.sin(3*t)];
+}
+for (let i = 0; i < 240; i++) {
+  const t = tau*i/240;
+  const [x,y,z] = center(t);
+  const next = center(t+0.001);
+  const tangent = [next[0]-x,next[1]-y,next[2]-z];
+  const [a,b,c] = tangent.map(value => value/Math.hypot(...tangent));
+  const length = Math.hypot(a,b);
+  for (let j = 0; j < 32; j++) {
+    const u = 26*Math.cos(tau*j/32), v = 26*Math.sin(tau*j/32);
+    const px = x-b*u/length-a*c*v/length;
+    const py = y+a*u/length-b*c*v/length;
+    const pz = z+length*v;
+    points.push([340+1.48*px,211+1.48*(0.86*py-0.51*pz),0.51*py+0.86*pz]);
+  }
+}
+points.sort((first,second) => first[2]-second[2]);
+for (const [x,y,depth] of points) {
+  context.fillStyle = 'hsl(83 80% '+(51+depth*0.19)+'%)';
+  context.beginPath();
+  context.arc(x,y,1.35+depth*0.004,0,tau);
+  context.fill();
+}
+</script></html>

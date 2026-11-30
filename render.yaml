@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: pullorpush-copilot
+    runtime: node
+    plan: free
+    buildCommand: cd copilot-site/backend && npm install --omit=dev
+    startCommand: cd copilot-site/backend && npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22.16.0"
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
