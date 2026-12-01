@@ -427,6 +427,7 @@
       *, *::before, *::after { transition: none !important; }
       .pet-avatar img, .pet-avatar[data-reacting] img { animation: none; }
     }
+    #repo-finder {margin:18px 0 10px;max-width:52rem} #repo-finder label,#finder-results small {display:block;color:var(--muted);font-size:.85rem} #repo-finder div,.finder-examples {display:flex;gap:8px;flex-wrap:wrap} #repo-query {min-width:0;flex:1 1 180px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit} #repo-search button {cursor:pointer} .finder-examples button {color:var(--mint);background:transparent;border:1px solid var(--line);border-radius:20px;padding:6px 12px} #finder-status {margin:12px 0;color:var(--muted)} #finder-results article {padding:16px 0;border-top:1px solid var(--line);overflow-wrap:anywhere} #finder-results a {color:var(--mint);font-weight:650} #finder-results p {max-width:75ch}
   </style>
 </head>
 <body id="top">
@@ -452,6 +453,7 @@
         <div class="hero-actions">
           <a class="button" href="#projects">查看精选项目</a>
           <a class="button secondary" href="#research">浏览研究索引</a>
+          <a class="button secondary" href="#repo-search">免登录查仓库</a>
           <a class="button secondary" href="https://pullorpush-copilot.onrender.com/#ask">用我的 Copilot 问仓库</a>
         </div>
       </div>
@@ -505,6 +507,15 @@
         </li>
       </ul>
     </section>
+    <section class="section" id="repo-search" aria-labelledby="finder-title">
+      <div class="section-heading"><h2 id="finder-title">查阅仓库原文</h2></div>
+      <p>输入问题或关键词，在两个项目的 README 中查找相关章节。搜索在浏览器内完成，无需登录。</p>
+      <form id="repo-finder" role="search"><label for="repo-query">问题或关键词</label><div><input type="search" id="repo-query" name="query" maxlength="180" placeholder="例如：数字人学术汇报需要哪些素材？"><button class="button">查找原文</button></div></form>
+      <div class="finder-examples" aria-label="示例查询"><button data-finder>学术汇报素材</button><button data-finder>世界动作模型</button><button data-finder>机器人数据集</button></div>
+      <p id="finder-status" role="status"></p><div id="finder-results"></div>
+      <noscript>请启用 JavaScript 使用搜索，或通过上方项目链接直接浏览仓库。</noscript>
+    </section>
+    <script src="./assets/repo-finder-20261201.js" defer></script>
   </main>
 
   <footer class="shell site-footer">
